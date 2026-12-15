@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Todo</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <h1>Todo</h1>
+        <div class="menu-wrap">
+          <button
+            id="menu-button"
+            class="menu-button"
+            type="button"
+            aria-label="Section menu"
+            aria-haspopup="menu"
+            aria-expanded="false"
+            aria-controls="menu"
+          >
+            ⋮
+          </button>
+          <div id="menu" class="menu" role="menu" hidden>
+            <button id="add-section-option" class="menu-item" type="button" role="menuitem">
+              Add section
+            </button>
+            <button id="remove-section-option" class="menu-item danger" type="button" role="menuitem" hidden>
+              Remove section
+            </button>
+            <button id="export-option" class="menu-item" type="button" role="menuitem">
+              Export list
+            </button>
+            <button id="import-option" class="menu-item" type="button" role="menuitem">
+              Import list
+            </button>
+            <input id="import-file" class="sr-only" type="file" accept="application/json,.json" />
+            <form id="section-form" class="section-form" hidden>
+              <label class="sr-only" for="section-name">Section name</label>
+              <input
+                id="section-name"
+                type="text"
+                maxlength="40"
+                placeholder="Work, Personal…"
+                autocomplete="off"
+                required
+              />
+              <p id="section-error" class="error" hidden></p>
+              <div class="section-actions">
+                <button id="cancel-section" type="button">Cancel</button>
+                <button type="submit">Add</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </header>
+
+      <nav id="sections" class="sections" aria-label="Sections" hidden></nav>
+      <p id="count" class="count">No sections</p>
+
+      <form id="add-form" class="add-form" hidden>
+        <label class="sr-only" for="new-item">New item</label>
+        <textarea
+          id="new-item"
+          maxlength="200"
+          rows="1"
+          placeholder="Add an item"
+          autocomplete="off"
+          required
+        ></textarea>
+        <button type="submit">Add</button>
+      </form>
+
+      <p id="empty" class="empty">Add a section from the menu, such as Work or Personal.</p>
+      <ul id="list" class="list"></ul>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
